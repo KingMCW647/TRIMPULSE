@@ -1,0 +1,19 @@
+services:
+  trimpulse:
+    build: .
+    image: trimpulse:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.production
+    volumes:
+      - trimpulse-data:/data
+    # Whisper base.en on CPU needs headroom; 4 vCPU / 6-8 GB is comfortable.
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+
+volumes:
+  trimpulse-data:
